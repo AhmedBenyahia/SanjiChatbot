@@ -1,28 +1,35 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description" content="{{ page.description | default: site.description }}">
     <title>{{ page.title }}</title>
+    <link rel="canonical" href="{{ page.url | absolute_url }}">
     <link rel="stylesheet" href="{{ '/assets/style.css' | relative_url }}">
+    <link rel="icon" href="{{ '/assets/logo.jpg' | relative_url }}" type="image/jpeg">
   </head>
-  <body>
-    <header class="site-header">
-      <a class="brand" href="{{ '/' | relative_url }}"><span lang="ar" dir="rtl">دروس خصوصية Online</span></a>
-      <nav aria-label="Legal documents">
+  <body class="legal-page">
+    <a class="skip-link" href="#legal-content">Skip to content</a>
+    <header class="legal-header">
+      <a class="brand-lockup" href="{{ '/' | relative_url }}" aria-label="دروس خصوصية Online home">
+        <img src="{{ '/assets/logo.jpg' | relative_url }}" alt="" width="48" height="48">
+        <span lang="ar" dir="rtl">دروس خصوصية Online</span>
+      </a>
+      <nav class="legal-nav" aria-label="Website and legal documents">
+        <a href="{{ '/' | relative_url }}">Home</a>
         <a href="{{ '/privacy-policy/' | relative_url }}">Privacy</a>
         <a href="{{ '/terms/' | relative_url }}">Terms</a>
-        <a href="{{ '/data-deletion/' | relative_url }}">Data Deletion</a>
+        <a href="{{ '/data-deletion/' | relative_url }}">Data deletion</a>
       </nav>
     </header>
-    <main>
-      <article>
+    <main class="legal-main" id="legal-content">
+      <article class="legal-article">
         {{ content }}
       </article>
     </main>
-    <footer>
-      <p><span lang="ar" dir="rtl">دروس خصوصية Online</span> educational service, Tunisia.</p>
+    <footer class="legal-footer">
+      <p><span lang="ar" dir="rtl">دروس خصوصية Online</span>, educational service in Tunisia.</p>
       <p><a href="mailto:coursenligne789@gmail.com">coursenligne789@gmail.com</a></p>
     </footer>
   </body>

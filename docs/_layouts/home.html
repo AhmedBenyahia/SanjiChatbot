@@ -1,0 +1,106 @@
+{%- assign current_lang = page.default_lang | default: "ar" -%}
+{%- assign current_title = page.title_ar -%}
+{%- assign current_description = page.description_ar -%}
+{%- assign home_path = "/" -%}
+{%- if current_lang == "fr" -%}
+  {%- assign current_title = page.title_fr -%}
+  {%- assign current_description = page.description_fr -%}
+  {%- assign home_path = "/fr/" -%}
+{%- endif -%}
+<!DOCTYPE html>
+<html lang="{{ current_lang }}" dir="{% if current_lang == 'fr' %}ltr{% else %}rtl{% endif %}">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="{{ current_description }}">
+    <meta name="theme-color" content="#073b66">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="{{ current_title }}">
+    <meta property="og:description" content="{{ current_description }}">
+    <meta property="og:image" content="{{ '/assets/logo.jpg' | absolute_url }}">
+    <meta property="og:url" content="{{ page.url | absolute_url }}">
+    <link rel="canonical" href="{{ page.url | absolute_url }}">
+    <link rel="alternate" hreflang="ar" href="{{ '/' | absolute_url }}">
+    <link rel="alternate" hreflang="fr" href="{{ '/fr/' | absolute_url }}">
+    <link rel="alternate" hreflang="x-default" href="{{ '/' | absolute_url }}">
+    <title>{{ current_title }}</title>
+    <link rel="stylesheet" href="{{ '/assets/style.css' | relative_url }}">
+    <link rel="icon" href="{{ '/assets/logo.jpg' | relative_url }}" type="image/jpeg">
+    <script src="{{ '/assets/site.js' | relative_url }}" defer></script>
+  </head>
+  <body class="home-page" data-lang="{{ current_lang }}">
+    <a class="skip-link" href="#main-content">
+      <span class="lang-ar">انتقل إلى المحتوى</span>
+      <span class="lang-fr">Aller au contenu</span>
+    </a>
+
+    <header class="main-header">
+      <div class="header-inner">
+        <a class="brand-lockup" href="{{ home_path | relative_url }}" aria-label="دروس خصوصية Online">
+          <img src="{{ '/assets/logo.jpg' | relative_url }}" alt="" width="52" height="52">
+          <span lang="ar" dir="rtl">دروس خصوصية <b>Online</b></span>
+        </a>
+
+        <nav class="desktop-nav" aria-label="التنقل الرئيسي / Navigation principale">
+          <a href="#programmes"><span class="lang-ar">المراحل</span><span class="lang-fr">Niveaux</span></a>
+          <a href="#approche"><span class="lang-ar">طريقتنا</span><span class="lang-fr">Notre approche</span></a>
+          <a href="#ressources"><span class="lang-ar">محتوى مجاني</span><span class="lang-fr">Ressources</span></a>
+          <a href="#contact"><span class="lang-ar">اتصل بنا</span><span class="lang-fr">Contact</span></a>
+        </nav>
+
+        <div class="header-actions">
+          <div class="language-switch" role="group" aria-label="اللغة / Langue">
+            <button type="button" data-set-lang="ar" data-language-url="{{ '/' | relative_url }}" aria-label="العربية" aria-pressed="{% if current_lang == 'ar' %}true{% else %}false{% endif %}">ع</button>
+            <button type="button" data-set-lang="fr" data-language-url="{{ '/fr/' | relative_url }}" aria-label="Français" aria-pressed="{% if current_lang == 'fr' %}true{% else %}false{% endif %}">FR</button>
+          </div>
+          <a class="header-cta" href="https://wa.me/21658794960" target="_blank" rel="noopener">
+            <span class="lang-ar">سجّل الآن</span>
+            <span class="lang-fr">S'inscrire</span>
+          </a>
+          <details class="mobile-nav">
+            <summary aria-label="القائمة / Menu"><span></span><span></span><span></span></summary>
+            <nav aria-label="التنقل على الهاتف / Navigation mobile">
+              <a href="#programmes"><span class="lang-ar">المراحل الدراسية</span><span class="lang-fr">Niveaux</span></a>
+              <a href="#approche"><span class="lang-ar">طريقتنا</span><span class="lang-fr">Notre approche</span></a>
+              <a href="#ressources"><span class="lang-ar">محتوى مجاني</span><span class="lang-fr">Ressources gratuites</span></a>
+              <a href="#contact"><span class="lang-ar">اتصل بنا</span><span class="lang-fr">Contact</span></a>
+            </nav>
+          </details>
+        </div>
+      </div>
+    </header>
+
+    <main id="main-content">
+      {{ content }}
+    </main>
+
+    <footer class="main-footer">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <img src="{{ '/assets/logo.jpg' | relative_url }}" alt="" width="64" height="64">
+          <div>
+            <strong lang="ar" dir="rtl">دروس خصوصية Online</strong>
+            <p class="lang-ar">دروس دعم مباشرة عن بعد لتلاميذ تونس.</p>
+            <p class="lang-fr">Cours de soutien à distance et en direct pour les élèves en Tunisie.</p>
+          </div>
+        </div>
+        <div>
+          <strong><span class="lang-ar">تواصل</span><span class="lang-fr">Contact</span></strong>
+          <a href="tel:+21658794960" dir="ltr">+216&nbsp;58&nbsp;794&nbsp;960</a>
+          <a href="mailto:coursenligne789@gmail.com">coursenligne789@gmail.com</a>
+        </div>
+        <div>
+          <strong><span class="lang-ar">معلومات قانونية</span><span class="lang-fr">Informations légales</span></strong>
+          <a href="{{ '/privacy-policy/' | relative_url }}"><span class="lang-ar">سياسة الخصوصية</span><span class="lang-fr">Confidentialité</span></a>
+          <a href="{{ '/terms/' | relative_url }}"><span class="lang-ar">شروط الاستخدام</span><span class="lang-fr">Conditions d'utilisation</span></a>
+          <a href="{{ '/data-deletion/' | relative_url }}"><span class="lang-ar">حذف البيانات</span><span class="lang-fr">Suppression des données</span></a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2026 دروس خصوصية Online</p>
+        <p class="lang-ar">منصة تعليمية تونسية، ولسنا مؤسسة مدرسية.</p>
+        <p class="lang-fr">Service éducatif tunisien. Nous ne sommes pas un établissement scolaire.</p>
+      </div>
+    </footer>
+  </body>
+</html>

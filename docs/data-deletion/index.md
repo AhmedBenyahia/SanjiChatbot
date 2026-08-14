@@ -1,6 +1,6 @@
 ---
 layout: default
-title: Data Deletion Instructions: دروس خصوصية Online
+title: "Data Deletion Instructions: دروس خصوصية Online"
 description: How to request deletion of information associated with Messenger interactions with دروس خصوصية Online.
 permalink: /data-deletion/
 ---

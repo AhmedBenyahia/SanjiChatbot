@@ -6,6 +6,10 @@ The current workflow connects one Facebook Page to Messenger and n8n, sends acce
 
 See [`SANJI_CHATBOT_CONTEXT.md`](SANJI_CHATBOT_CONTEXT.md) for the current architecture, setup status, constraints, and roadmap.
 
+## Website
+
+The public bilingual education-business website and legal pages are hosted at [ahmedbenyahia.github.io/SanjiChatbot](https://ahmedbenyahia.github.io/SanjiChatbot/).
+
 ## Legal Documents
 
 - [Privacy Policy](https://ahmedbenyahia.github.io/SanjiChatbot/privacy-policy/)
