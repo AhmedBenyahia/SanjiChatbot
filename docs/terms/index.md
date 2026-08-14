@@ -13,7 +13,7 @@ These Terms of Service ("Terms") govern use of Sanji Chatbot (the "Service"), op
 
 ## 1. Service Description
 
-The Service provides automated customer-support and general information about education services through Facebook Messenger. It may use rule-based automation and, when enabled, artificial intelligence to prepare replies. Features may be changed, suspended, or discontinued.
+The Service provides automated customer-support and general information about education services through Facebook Messenger. The current workflow uses artificial intelligence to prepare replies to accepted text messages. Features may be changed, suspended, or discontinued.
 
 ## 2. Eligibility and Minors
 
@@ -45,11 +45,11 @@ Our [Privacy Policy]({{ '/privacy-policy/' | relative_url }}) explains how infor
 
 ## 6. Third-Party Services
 
-The Service depends on third-party services, including Facebook Messenger, n8n, and potentially the OpenAI API. Your use of those services may also be governed by their own terms and policies. We do not control their independent systems, availability, or policies.
+The Service depends on third-party services, including Facebook Messenger, n8n Cloud, and the OpenAI API. Your use of those services may also be governed by their own terms and policies. We do not control their independent systems, availability, or policies.
 
 ## 7. Intellectual Property
 
-The Service, its configuration, branding, and original materials are owned by us or our licensors and are protected by applicable law. You retain any rights you have in content you submit. You give us a limited permission to process that content only as needed to operate, secure, and improve the requested support interaction as described in the Privacy Policy.
+The Service, its configuration, branding, and original materials are owned by us or our licensors and are protected by applicable law. You retain any rights you have in content you submit. You give us a limited permission to process that content only as needed to provide, administer, secure, troubleshoot, and comply with legal obligations relating to the requested interaction, as described in the Privacy Policy.
 
 ## 8. Availability and Disclaimer
 

@@ -22,8 +22,8 @@ Depending on the message and the data supplied by Meta, the Service may process:
 - The content of Messenger messages and information voluntarily included in them.
 - A Page-Scoped User ID (PSID), which identifies a Messenger user in relation to a particular Facebook Page.
 - Facebook Page ID, sender and recipient identifiers, message ID, timestamp, and related conversation metadata.
-- Technical workflow information needed to receive, route, troubleshoot, secure, and reply to a message.
-- A limited portion of recent conversation content when needed to understand context and provide a coherent response.
+- The webhook event and request metadata supplied by Meta, which may include event types or attachment metadata that the chatbot does not respond to.
+- Technical workflow and delivery information needed to receive, route, troubleshoot, secure, and reply to a message.
 
 We receive this information from the user through Facebook Messenger and from Meta's Messenger Platform. We do not ask for Facebook passwords, payment-card information, government identification numbers, health information, or other sensitive information through the chatbot. Users should not send sensitive or confidential information in Messenger messages.
 
@@ -32,8 +32,7 @@ We receive this information from the user through Facebook Messenger and from Me
 We process information only as reasonably necessary to:
 
 - Receive and respond to customer-support and education-service questions.
-- Maintain short-term conversational context so a reply is relevant.
-- Generate a response using an AI service when AI responses are enabled.
+- Send the current accepted text message to OpenAI to generate a response.
 - Operate, secure, test, troubleshoot, and prevent misuse of the workflow.
 - Comply with applicable law and valid legal requests.
 
@@ -41,34 +40,34 @@ We do not sell personal information. We do not use chatbot information for third
 
 Depending on the circumstances and applicable law, processing is based on the user's request for a response, our legitimate interest in operating and securing customer support, consent where legally required, and compliance with legal obligations.
 
-## 4. No Separate Customer Database
+## 4. Storage and Workflow Records
 
-Sanji Chatbot is designed without a separate long-term customer database. Our workflow does not intentionally create user profiles or permanently archive Messenger conversations. Message content and identifiers are processed in transit to produce a reply, and recent conversation content may be supplied temporarily as context during that interaction.
+Sanji Chatbot does not maintain a separate customer-profile or conversation-history database. The current workflow processes each accepted message independently and does not retrieve earlier messages for AI context. Meta may continue to display and retain the broader Messenger conversation in its systems.
 
-This does not mean that no service provider ever retains any copy. Facebook maintains Messenger data under the user's Facebook account and Meta's systems. Workflow, infrastructure, security, and AI providers may temporarily process or retain data under their configurations, contracts, and policies, as described below.
+n8n Cloud runs the workflow. Depending on our n8n workspace configuration and plan, n8n execution records may contain the incoming webhook payload, Messenger identifiers, message text, intermediate workflow data, the AI-generated response, and delivery results. Operational logs may also contain workflow diagnostics. These records are not used as a customer database, but they are stored copies and are subject to n8n configuration, plan limits, pruning, backups, and security or legal exceptions.
 
 ## 5. Service Providers and Disclosures
 
-We may disclose the minimum information needed to providers that operate the Service:
+The information processed by each provider differs:
 
 - **Meta Platforms, Inc. / Facebook Messenger:** delivers incoming messages and outgoing replies and maintains the Messenger conversation. See [Meta's Privacy Policy](https://www.facebook.com/privacy/policy/).
-- **n8n:** runs the cloud automation workflow that receives, routes, and sends messages. n8n may process technical and execution data according to our configuration and its terms. See [n8n's Privacy Policy](https://n8n.io/legal/privacy/).
-- **OpenAI:** when AI-generated replies are enabled, relevant message content and limited conversation context may be sent through the OpenAI API to generate a response. See [OpenAI API data controls](https://platform.openai.com/docs/guides/your-data), the [OpenAI Services Agreement](https://openai.com/policies/services-agreement/), and [OpenAI's Privacy Policy](https://openai.com/policies/privacy-policy/).
+- **n8n:** runs the cloud automation workflow and processes the webhook payload, Messenger identifiers, message text, intermediate data, generated reply, and delivery result. Execution records and logs may be retained according to our workspace configuration and plan. See [n8n's Privacy Policy](https://n8n.io/legal/privacy/).
+- **OpenAI:** receives the current accepted message text and our customer-support instructions and returns generated text. The configured model input does not include the user's PSID, Page ID, message ID, or stored conversation history. See [OpenAI API data controls](https://platform.openai.com/docs/guides/your-data), the [OpenAI Services Agreement](https://openai.com/policies/services-agreement/), and [OpenAI's Privacy Policy](https://openai.com/policies/privacy-policy/).
 - **GitHub:** hosts these public legal pages and project documentation. GitHub is not used to process or store Messenger conversations. See the [GitHub Privacy Statement](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement).
 
 We may also disclose information if required by law, to respond to valid legal process, or to protect users, the Service, and the rights and safety of others. We do not authorize providers to use message data for their own advertising.
 
 ## 6. OpenAI API Processing
 
-At the effective date of this policy, AI-generated replies may still be under implementation. When enabled, the Service will send only the message content and context reasonably needed to generate a reply through the OpenAI API.
+Each non-empty text message accepted by the current workflow is sent to the OpenAI API to generate a reply using the `gpt-5-mini` model. The current workflow sends the user's current message text and our customer-support instructions. It does not send stored conversation history or Messenger identifiers as configured model input. The model may change as the Service is updated; this policy will be updated if a change materially affects data processing.
 
-OpenAI states that data sent to its API is not used to train or improve OpenAI models unless the API customer explicitly opts in. We do not intend to opt in to training with customer messages. Under OpenAI's standard API controls, prompts, responses, and associated metadata may be retained in abuse-monitoring logs for up to 30 days, unless a longer period is required by law or needed to protect the service or third parties. Retention can differ by API endpoint and account configuration. Current details are available in [OpenAI's API data controls documentation](https://platform.openai.com/docs/guides/your-data).
+OpenAI states that data sent to its API is not used to train or improve OpenAI models unless the API customer explicitly opts in. We do not use customer messages to train our own models. The current n8n node uses OpenAI's Responses API. Under OpenAI's standard controls, response application state may be stored for at least 30 days, and prompts, outputs, and related metadata may also be retained in abuse-monitoring logs for up to 30 days. Longer retention may apply when required by law or reasonably necessary to protect OpenAI's services or third parties. Different retention controls apply only when the relevant OpenAI organization and endpoint are configured and eligible for them. Current details are available in [OpenAI's API data controls documentation](https://platform.openai.com/docs/guides/your-data).
 
 ## 7. Retention
 
-We retain information under our control only for as long as necessary for the purposes in this policy. Because Sanji Chatbot does not maintain a separate customer database, we generally do not retain an independent long-term copy of message content or PSIDs after transient workflow processing completes.
+We retain information under our control only for as long as reasonably needed to operate, secure, and troubleshoot the Service and comply with legal obligations. We do not maintain a separate customer-profile or conversation-history database.
 
-Copies may remain with Meta as part of the Messenger conversation, in temporary provider logs or execution data, or where retention is required for security or legal compliance. Those copies are governed by the relevant provider's controls and retention rules. We will review and delete any information under our control in response to a valid deletion request unless retention is legally required.
+Meta retains the Messenger conversation according to the user's Facebook settings and Meta's policies. n8n execution records and operational logs are retained according to our workspace settings, plan limits, and applicable provider backup and security processes. We do not state a fixed n8n period here because it depends on those operational settings; we will review records accessible to us and delete applicable records in response to a verified request unless retention is required for security or legal compliance. OpenAI retention is described in Section 6.
 
 ## 8. International Processing
 
@@ -80,9 +79,9 @@ We use reasonable technical and organizational safeguards appropriate to the Ser
 
 ## 10. Children and Students
 
-The education service may concern school-age students, but the chatbot is intended to be used through a Facebook account in accordance with Meta's age requirements. A minor should use the Service only with the involvement and permission of a parent or legal guardian where required. Children below the minimum age permitted by Meta must not independently use the Service; a parent or guardian should contact us on their behalf.
+The education service concerns school-age students, but the chatbot is intended to be used through a Facebook account in accordance with Meta's age requirements. We do not verify age through the chatbot. A minor should use the Service only with the involvement and permission of a parent or legal guardian where required. Children below the minimum age permitted by Meta must not independently use the Service; a parent or guardian should contact us on their behalf.
 
-We do not knowingly request sensitive information from children. A parent or guardian who believes a child provided personal information may request its deletion using the process below.
+Because a parent or guardian may provide information about a student, they should provide only what is necessary for the inquiry and should not provide health or disability information, precise location, school records, identification documents, or other sensitive information. Accepted text, including information about a child included by the sender, is sent to OpenAI as described above. If we learn that a child submitted information contrary to these restrictions, we will review and delete records under our control unless retention is legally required. A parent or guardian may submit a deletion request.
 
 ## 11. User Rights and Choices
 

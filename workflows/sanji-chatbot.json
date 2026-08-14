@@ -1,0 +1,315 @@
+{
+  "name": "Social Media Chatbot (Sanji)",
+  "nodes": [
+    {
+      "parameters": {
+        "multipleMethods": true,
+        "path": "meta-messenger",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "id": "d5b93ad1-d882-47b4-b47c-c6b95675d102",
+      "name": "Messenger Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        0,
+        192
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "hub-mode",
+              "leftValue": "={{ $json.query[\"hub.mode\"] }}",
+              "rightValue": "subscribe",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "b86e0959-1a36-4ee0-9f26-d32420a98deb",
+      "name": "Is Verification (GET)",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        224,
+        192
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 1
+          },
+          "conditions": [
+            {
+              "id": "verify-token",
+              "leftValue": "={{ $json.query[\"hub.verify_token\"] }}",
+              "rightValue": "REPLACE_WITH_WEBHOOK_VERIFY_TOKEN",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "a836a271-9ca6-489c-a5f6-f6b2b89454ba",
+      "name": "Verify Token Matches",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        448,
+        96
+      ]
+    },
+    {
+      "parameters": {
+        "respondWith": "text",
+        "responseBody": "={{ $json.query[\"hub.challenge\"] }}",
+        "options": {
+          "responseCode": 200
+        }
+      },
+      "id": "b900e23e-12e1-4ab8-8062-ed33f26554ef",
+      "name": "Respond Challenge",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        672,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "respondWith": "text",
+        "responseBody": "Forbidden",
+        "options": {
+          "responseCode": 403
+        }
+      },
+      "id": "caf5a956-5dcf-4775-a40e-e3217dfcbe5f",
+      "name": "Respond Forbidden",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        672,
+        192
+      ]
+    },
+    {
+      "parameters": {
+        "respondWith": "text",
+        "responseBody": "EVENT_RECEIVED",
+        "options": {
+          "responseCode": 200
+        }
+      },
+      "id": "7689e98a-4e9a-4f89-8d4f-c27c9813076a",
+      "name": "Respond 200 (EVENT_RECEIVED)",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        448,
+        384
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const out = [];\nconst inputItems = $input.all();\nconsole.log('[Extract] ===== run start =====');\nconsole.log('[Extract] received input items:', inputItems.length);\n\nfor (const item of inputItems) {\n  const j = item.json || {};\n  // Webhook node nests the request payload under body.\n  const payload = j.body || j;\n\n  // Normalize BOTH supported formats into a flat list of { event, pageId, isSample }.\n  const collected = [];\n\n  if (payload && payload.sample && payload.sample.value) {\n    // Meta Webhooks testing UI sends a single event under body.sample.value.\n    console.log('[Extract] format = META SAMPLE/TEST (body.sample.value)');\n    collected.push({ event: payload.sample.value, pageId: null, isSample: true });\n  } else if (Array.isArray(payload.entry)) {\n    // Real Messenger webhook: body.entry[].messaging[].\n    console.log('[Extract] format = REAL WEBHOOK, entry count:', payload.entry.length);\n    for (const entry of payload.entry) {\n      const pageId = entry.id;\n      const messaging = Array.isArray(entry.messaging) ? entry.messaging : [];\n      console.log('[Extract] entry received; messaging events:', messaging.length);\n      for (const ev of messaging) {\n        collected.push({ event: ev, pageId, isSample: false });\n      }\n    }\n  } else {\n    console.log('[Extract] format = UNRECOGNIZED — nothing to parse for this item');\n  }\n\n  for (const wrapped of collected) {\n    const ev = wrapped.event || {};\n    const pageId = wrapped.pageId;\n    const isSample = wrapped.isSample;\n    const msg = ev.message;\n    const senderId = ev.sender && ev.sender.id;\n    const recipientId = ev.recipient && ev.recipient.id;\n\n    // Ignore events without a message object.\n    if (!msg) {\n      console.log('[Extract] IGNORED (no message object)');\n      continue;\n    }\n    // Ignore Page-generated echoes to prevent reply loops.\n    if (msg.is_echo === true) {\n      console.log('[Extract] IGNORED (is_echo)');\n      continue;\n    }\n    // Ignore messages without text.\n    if (typeof msg.text !== 'string' || msg.text.trim() === '') {\n      console.log('[Extract] IGNORED (no text)');\n      continue;\n    }\n    // Ignore events with no sender id.\n    if (!senderId) {\n      console.log('[Extract] IGNORED (no sender id)');\n      continue;\n    }\n    // Ignore messages sent by the Page itself (real events only; sample ids are fake).\n    if (!isSample && pageId && senderId === pageId) {\n      console.log('[Extract] IGNORED (sender is the Page)');\n      continue;\n    }\n\n    console.log('[Extract] ACCEPTED source:', isSample ? 'meta_sample' : 'real_event');\n    out.push({\n      json: {\n        senderId,\n        recipientId: recipientId || null,\n        pageId: pageId || null,\n        messageId: msg.mid,\n        messageText: msg.text,\n        _debug: {\n          source: isSample ? 'meta_sample' : 'real_event',\n          note: isSample\n            ? 'Meta sample event — sender id is fake, so Send Messenger Reply may fail. This is expected; it only confirms downstream nodes run.'\n            : 'Real Messenger event.',\n        },\n      },\n    });\n  }\n}\n\nconsole.log('[Extract] emitting items:', out.length, '(0 = everything was ignored, downstream will not run)');\nconsole.log('[Extract] ===== run end =====');\nreturn out;"
+      },
+      "id": "efe8bae3-8f81-4626-a814-4b22b9db803e",
+      "name": "Extract & Filter Messages",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        672,
+        384
+      ]
+    },
+    {
+      "parameters": {
+        "modelId": {
+          "__rl": true,
+          "mode": "list",
+          "value": "gpt-5-mini",
+          "cachedResultName": "GPT-5-MINI",
+          "cachedResultUrl": ""
+        },
+        "responses": {
+          "values": [
+            {
+              "content": "={{ $json.messageText }}"
+            }
+          ]
+        },
+        "builtInTools": {},
+        "options": {
+          "instructions": "You are a customer support assistant for an online education business.\n\nReply to the customer's message in the same language they used.\n\nIf the customer writes in Tunisian Arabic, reply naturally in Tunisian Arabic.\n\nBe friendly, concise, and helpful.\n\nDo not invent prices, schedules, teachers, availability, or policies.\n\nIf you do not have enough information to answer accurately, say that you need more information rather than inventing an answer."
+        }
+      },
+      "id": "d31dfd01-a5b4-47cf-8ac3-6d2985b9385a",
+      "name": "Generate AI Reply",
+      "type": "@n8n/n8n-nodes-langchain.openAi",
+      "typeVersion": 2.3,
+      "position": [
+        896,
+        384
+      ]
+    },
+    {
+      "parameters": {
+        "httpRequestMethod": "POST",
+        "graphApiVersion": "v23.0",
+        "node": "me",
+        "edge": "messages",
+        "options": {
+          "queryParameters": {
+            "parameter": [
+              {
+                "name": "recipient",
+                "value": "={\"id\":\"{{ $('Extract & Filter Messages').item.json.senderId }}\"}"
+              },
+              {
+                "name": "messaging_type",
+                "value": "RESPONSE"
+              },
+              {
+                "name": "message",
+                "value": "={{ JSON.stringify({ text: $json.output[0].content[0].text }) }}"
+              }
+            ]
+          }
+        }
+      },
+      "id": "43da0152-f307-40f8-b25d-426a85fd129d",
+      "name": "Send Messenger Reply",
+      "type": "n8n-nodes-base.facebookGraphApi",
+      "typeVersion": 1,
+      "position": [
+        1120,
+        384
+      ]
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Messenger Webhook": {
+      "main": [
+        [
+          {
+            "node": "Is Verification (GET)",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Is Verification (GET)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Is Verification (GET)": {
+      "main": [
+        [
+          {
+            "node": "Verify Token Matches",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Respond 200 (EVENT_RECEIVED)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Verify Token Matches": {
+      "main": [
+        [
+          {
+            "node": "Respond Challenge",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Respond Forbidden",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Respond 200 (EVENT_RECEIVED)": {
+      "main": [
+        [
+          {
+            "node": "Extract & Filter Messages",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Extract & Filter Messages": {
+      "main": [
+        [
+          {
+            "node": "Generate AI Reply",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Generate AI Reply": {
+      "main": [
+        [
+          {
+            "node": "Send Messenger Reply",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "timeSavedMode": "fixed",
+    "callerPolicy": "workflowsFromSameOwner",
+    "availableInMCP": false
+  },
+  "nodeGroups": [],
+  "tags": []
+}

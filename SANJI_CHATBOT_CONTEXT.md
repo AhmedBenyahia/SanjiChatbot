@@ -163,11 +163,11 @@ The n8n webhook itself has already been proven reachable with Postman.
 
 Current workflow version:
 
-**Sanji ChatBot v1.2.1**
+**AI-enabled current export (not yet assigned a release version)**
 
 Current workflow name:
 
-`Facebook Messenger Test — Receive & Reply`
+`Social Media Chatbot (Sanji)`
 
 Current webhook path:
 
@@ -194,7 +194,8 @@ The current workflow contains these important nodes:
 5. `Respond Forbidden`
 6. `Respond 200 (EVENT_RECEIVED)`
 7. `Extract & Filter Messages`
-8. `Send Messenger Reply`
+8. `Generate AI Reply`
+9. `Send Messenger Reply`
 
 The current workflow supports both GET webhook verification and POST Messenger events.
 
@@ -425,7 +426,7 @@ The current final n8n node is:
 
 It uses the Facebook Graph API.
 
-Current configuration in v1.2.1 is approximately:
+Current configuration is approximately:
 
 - HTTP method: POST
 - Graph API version: `v23.0`
@@ -434,11 +435,7 @@ Current configuration in v1.2.1 is approximately:
 - `recipient` uses the extracted `senderId`
 - `messaging_type`: `RESPONSE`
 
-Current hard-coded response:
-
-`Hello! This is a test reply from n8n.`
-
-This hard-coded response is the next thing that will be replaced by an AI-generated response.
+The `message` value uses the text returned by `Generate AI Reply`.
 
 ---
 
@@ -463,9 +460,9 @@ Use secret/credential storage instead.
 
 ---
 
-# 18. Current OpenAI plan
+# 18. Current OpenAI implementation
 
-The next workflow version will insert OpenAI between:
+OpenAI is currently inserted between:
 
 ```text
 Extract & Filter Messages
@@ -475,7 +472,9 @@ OpenAI
 Send Messenger Reply
 ```
 
-The first AI version should remain simple.
+The current OpenAI node uses `gpt-5-mini` and receives the current accepted message text. It does not receive the PSID, Page ID, message ID, or stored conversation history as configured model input.
+
+There is no conversation memory or database. Each message is processed independently.
 
 Do NOT add yet:
 
@@ -486,11 +485,7 @@ Do NOT add yet:
 - complex human escalation
 - multiple Pages in one workflow
 
-First milestone:
-
-> Replace the fixed Messenger text with a short AI-generated reply.
-
-The AI should eventually:
+The AI instructions require it to:
 
 - respond in the same language as the customer
 - reply naturally in Tunisian Arabic when appropriate
@@ -634,21 +629,11 @@ Important:
 
 # 24. Current workflow file
 
-The current n8n workflow export provided by the project owner is:
+The reviewed public workflow export is:
 
-`Facebook Messenger Test — Receive & Reply (1).json`
+`workflows/sanji-chatbot.json`
 
-Treat it as:
-
-**Sanji ChatBot v1.2.1**
-
-When adding it to the repository, prefer a clearer filename such as:
-
-`workflows/sanji-chatbot-v1.2.1.json`
-
-Do not silently alter the workflow JSON while merely organizing the repository.
-
-If changes are made, create a new version rather than overwriting historical versions without explanation.
+It is a sanitized copy of the AI-enabled `Social Media Chatbot (Sanji)` export. The public copy is inactive and omits the real webhook verification value, n8n credential references, workflow/instance IDs, and personal-data diagnostic logging. See `workflows/README.md` for the required post-import configuration and known security limitation.
 
 ---
 
@@ -683,6 +668,10 @@ The following has been proven:
 
 However, real live delivery of the `messages` webhook directly from an actual incoming Page Messenger message should still be re-validated separately.
 
+The workflow does not yet validate Meta's `X-Hub-Signature-256` on POST requests. Add signature validation before treating the endpoint as production-hardened. Without it, a forged POST can reach OpenAI and trigger an attempted Messenger reply.
+
+n8n Cloud may save complete execution data according to workspace settings and plan. Disable successful production execution saving when it is not needed, set pruning for failed executions and logs, and keep the privacy policy aligned with the deployed settings.
+
 Meta's own `messages` Webhooks UI test was unreliable during setup.
 
 Do not confuse that UI issue with the successful Postman end-to-end test.
@@ -710,15 +699,12 @@ When continuing this project:
 
 The next agent session will likely be asked to:
 
-1. initialize or update a GitHub repository for Sanji ChatBot
-2. save this context file into the repository
-3. add the current n8n v1.2.1 workflow export
-4. write a concise project README
-5. create a Privacy Policy suitable for the current Messenger bot
-6. create Data Deletion Instructions
-7. publish those documents through GitHub Pages
-8. return the public URLs to use in Meta App Settings
-9. ensure no credentials/secrets are committed
+1. add Meta `X-Hub-Signature-256` validation
+2. verify n8n Cloud execution and log retention settings
+3. rotate the webhook verification value exposed in the private source export
+4. validate real incoming Messenger events
+5. test and document the user-data deletion procedure
+6. assign a release version to the AI-enabled workflow
 
 Do not implement unrelated application features unless explicitly requested.
 
@@ -728,14 +714,13 @@ Do not implement unrelated application features unless explicitly requested.
 
 After Meta App Review preparation and the privacy policy are handled, expected development stages are:
 
-1. AI-generated Messenger replies
-2. validate real incoming Messenger events
-3. add business-specific knowledge
-4. add human escalation for sensitive/uncertain cases
-5. add remaining Facebook Pages
-6. add Facebook comment handling
-7. add Instagram messages/comments
-8. add YouTube comment handling
-9. potentially add conversation storage / lead management
+1. validate real incoming Messenger events and signature verification
+2. add business-specific knowledge
+3. add human escalation for sensitive/uncertain cases
+4. add remaining Facebook Pages
+5. add Facebook comment handling
+6. add Instagram messages/comments
+7. add YouTube comment handling
+8. potentially add conversation storage / lead management
 
 This roadmap is directional, not a fixed architecture.
