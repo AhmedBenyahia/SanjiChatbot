@@ -1,11 +1,11 @@
 ---
 layout: default
-title: Data Deletion Instructions — دروس خصوصية Online
+title: Data Deletion Instructions: دروس خصوصية Online
 description: How to request deletion of information associated with Messenger interactions with دروس خصوصية Online.
 permalink: /data-deletion/
 ---
 
-# Data Deletion Instructions — دروس خصوصية Online
+# Data Deletion Instructions: دروس خصوصية Online
 
 <p class="meta"><strong>Last updated:</strong> August 14, 2026</p>
 
@@ -18,7 +18,7 @@ A request may cover current and earlier Messenger conversation content, Messenge
 ## How to Request Deletion
 
 1. Email [coursenligne789@gmail.com](mailto:coursenligne789@gmail.com).
-2. Use the subject line **Data Deletion Request — دروس خصوصية Online**.
+2. Use the subject line **Data Deletion Request: دروس خصوصية Online**.
 3. State that you want information associated with your Messenger interaction deleted.
 4. Include the Facebook name used for the interaction, the approximate date or date range, and a short description of the inquiry or messages. This information helps us locate the relevant interaction.
 5. Send the request from an email address where you can receive our response. Never send your Facebook password or access token.

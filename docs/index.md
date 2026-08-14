@@ -1,11 +1,11 @@
 ---
 layout: default
-title: Legal Information — دروس خصوصية Online
+title: Legal Information: دروس خصوصية Online
 description: Privacy, terms, and data deletion information for دروس خصوصية Online.
 permalink: /
 ---
 
-# Legal Information — دروس خصوصية Online
+# Legal Information: دروس خصوصية Online
 
 **دروس خصوصية Online** operates an educational Facebook Page. We use our messaging service to answer questions that users voluntarily send to the Page through Facebook Messenger.
 

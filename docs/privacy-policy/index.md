@@ -1,11 +1,11 @@
 ---
 layout: default
-title: Privacy Policy — دروس خصوصية Online
+title: Privacy Policy: دروس خصوصية Online
 description: How دروس خصوصية Online processes information sent through Facebook Messenger.
 permalink: /privacy-policy/
 ---
 
-# Privacy Policy — دروس خصوصية Online
+# Privacy Policy: دروس خصوصية Online
 
 <p class="meta"><strong>Effective date:</strong> August 14, 2026 &nbsp; <strong>Last updated:</strong> August 14, 2026</p>
 

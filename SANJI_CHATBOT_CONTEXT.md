@@ -1,4 +1,4 @@
-# Sanji ChatBot — Project Context
+# Sanji ChatBot: Project Context
 
 ## Purpose of this file
 

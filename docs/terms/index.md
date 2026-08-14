@@ -1,11 +1,11 @@
 ---
 layout: default
-title: Terms of Service — دروس خصوصية Online
+title: Terms of Service: دروس خصوصية Online
 description: Terms for contacting the دروس خصوصية Online educational Facebook Page through Messenger.
 permalink: /terms/
 ---
 
-# Terms of Service — دروس خصوصية Online
+# Terms of Service: دروس خصوصية Online
 
 <p class="meta"><strong>Effective date:</strong> August 14, 2026 &nbsp; <strong>Last updated:</strong> August 14, 2026</p>
 
