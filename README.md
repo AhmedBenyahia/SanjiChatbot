@@ -2,7 +2,7 @@
 
 Sanji Chatbot is an AI-powered social-media customer-support bot for an online education business.
 
-The current workflow connects one Facebook Page to Messenger and n8n, sends accepted text messages to OpenAI, and returns the generated response to the same Messenger user. Support for additional pages and platforms will be added incrementally.
+The current workflow connects one Facebook Page to Messenger and n8n, sends accepted text messages to OpenAI, and returns the generated response to the same Messenger user. The next planned version will fetch the available Messenger conversation history for every accepted message and send it to OpenAI as context without maintaining a separate conversation database. Support for additional pages and platforms will be added incrementally.
 
 See [`SANJI_CHATBOT_CONTEXT.md`](SANJI_CHATBOT_CONTEXT.md) for the current architecture, setup status, constraints, and roadmap.
 

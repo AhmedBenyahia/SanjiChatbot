@@ -13,7 +13,7 @@ These Terms of Service ("Terms") govern use of Sanji Chatbot (the "Service"), op
 
 ## 1. Service Description
 
-The Service provides automated customer-support and general information about education services through Facebook Messenger. The current workflow uses artificial intelligence to prepare replies to accepted text messages. Features may be changed, suspended, or discontinued.
+The Service provides automated customer-support and general information about education services through Facebook Messenger. The current workflow uses artificial intelligence to prepare replies to accepted text messages. The planned conversation-context feature will retrieve the available Messenger conversation history from Meta and send it to OpenAI whenever a new accepted message is processed so the reply can take earlier messages into account. Features may be changed, suspended, or discontinued.
 
 ## 2. Eligibility and Minors
 
@@ -41,7 +41,7 @@ Do not rely on the Service in an emergency. Contact the appropriate emergency se
 
 ## 5. Privacy
 
-Our [Privacy Policy]({{ '/privacy-policy/' | relative_url }}) explains how information is processed. By using the Service, you acknowledge that messages are transmitted through Meta and may be processed by the providers identified in that policy.
+Our [Privacy Policy]({{ '/privacy-policy/' | relative_url }}) explains how information is processed. By using the Service, you acknowledge that messages are transmitted through Meta and that the available conversation history may be retrieved from Meta and sent to OpenAI for context when that feature is enabled.
 
 ## 6. Third-Party Services
 

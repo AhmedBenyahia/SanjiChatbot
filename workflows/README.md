@@ -4,6 +4,8 @@
 
 [`sanji-chatbot.json`](sanji-chatbot.json) is a sanitized export of the current Facebook Messenger and OpenAI workflow.
 
+This export sends only the current accepted message to OpenAI. It does not yet implement the planned App Review behavior of retrieving the full available Messenger conversation history from Meta and sending that history to OpenAI for every accepted message.
+
 Before importing or activating it:
 
 1. Replace `REPLACE_WITH_WEBHOOK_VERIFY_TOKEN` with a new private webhook verification value.

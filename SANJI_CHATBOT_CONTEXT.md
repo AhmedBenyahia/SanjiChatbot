@@ -472,9 +472,9 @@ OpenAI
 Send Messenger Reply
 ```
 
-The current OpenAI node uses `gpt-5-mini` and receives the current accepted message text. It does not receive the PSID, Page ID, message ID, or stored conversation history as configured model input.
+The current OpenAI node uses `gpt-5-mini` and receives the current accepted message text. The current export does not yet retrieve earlier messages.
 
-There is no conversation memory or database. Each message is processed independently.
+The planned App Review version will fetch the available Messenger conversation history from Meta for every accepted text message and send that history to OpenAI as context. The history should be fetched on demand rather than stored in a separate conversation database. Exclude PSIDs, Page IDs, message IDs, and other technical identifiers from model input when they are not required for the reply.
 
 Do NOT add yet:
 
@@ -700,11 +700,12 @@ When continuing this project:
 The next agent session will likely be asked to:
 
 1. add Meta `X-Hub-Signature-256` validation
-2. verify n8n Cloud execution and log retention settings
-3. rotate the webhook verification value exposed in the private source export
-4. validate real incoming Messenger events
-5. test and document the user-data deletion procedure
-6. assign a release version to the AI-enabled workflow
+2. implement on-demand retrieval of the full available Messenger conversation history for each accepted message
+3. verify n8n Cloud execution and log retention settings
+4. rotate the webhook verification value exposed in the private source export
+5. validate real incoming Messenger events
+6. test and document the user-data deletion procedure
+7. assign a release version to the AI-enabled workflow
 
 Do not implement unrelated application features unless explicitly requested.
 

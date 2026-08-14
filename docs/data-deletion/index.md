@@ -13,7 +13,7 @@ Users may request deletion of personal information associated with their Sanji C
 
 ## What Sanji Chatbot Stores
 
-Sanji Chatbot does not maintain a separate customer-profile or conversation-history database. However, n8n execution records and operational logs may contain webhook payloads, Messenger identifiers, message text, generated replies, and delivery results according to our workspace configuration and plan. Messages may also remain in Facebook Messenger, and OpenAI may retain API data as explained in our [Privacy Policy]({{ '/privacy-policy/' | relative_url }}).
+Sanji Chatbot does not maintain a separate customer-profile or conversation-history database. When conversation-context retrieval is enabled, history is fetched on demand from Meta for each accepted message. n8n execution records and operational logs may contain webhook payloads, Messenger identifiers, retrieved conversation history, generated replies, and delivery results according to our workspace configuration and plan. Messages may also remain in Facebook Messenger, and OpenAI may retain conversation history submitted through its API as explained in our [Privacy Policy]({{ '/privacy-policy/' | relative_url }}).
 
 Even when we determine that no personal information remains in our separate control, users may submit a request and receive confirmation of that result.
 
@@ -48,7 +48,7 @@ We will act without undue delay and within any period required by applicable law
 
 Deleting information under our control does not automatically delete the user's Facebook account, Messenger conversation, or information independently controlled by Meta. Users can delete messages and manage Facebook data through Facebook settings or contact Meta under [Meta's Privacy Policy](https://www.facebook.com/privacy/policy/).
 
-OpenAI's Responses API may store response application state for at least 30 days under standard settings, and OpenAI may retain prompts, outputs, and related metadata in abuse-monitoring logs for up to 30 days, subject to endpoint settings and legal or security exceptions. See [OpenAI API data controls](https://platform.openai.com/docs/guides/your-data). We will delete applicable n8n execution records accessible to us and use available provider controls where appropriate. Provider backups, security logs, or records independently controlled by Meta or OpenAI may follow their own deletion schedules and legal exceptions.
+OpenAI's Responses API may store response application state for at least 30 days under standard settings, and OpenAI may retain prompts, outputs, submitted conversation history, and related metadata in abuse-monitoring logs for up to 30 days, subject to endpoint settings and legal or security exceptions. Repeated submissions of conversation history may create later retention periods for the same earlier messages. See [OpenAI API data controls](https://platform.openai.com/docs/guides/your-data). We will delete applicable n8n execution records accessible to us and use available provider controls where appropriate. Provider backups, security logs, or records independently controlled by Meta or OpenAI may follow their own deletion schedules and legal exceptions.
 
 ## Contact
 
