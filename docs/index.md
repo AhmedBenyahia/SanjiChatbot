@@ -1,13 +1,13 @@
 ---
 layout: default
-title: Legal Information
-description: Privacy, terms, and user data deletion information for Sanji Chatbot.
+title: Legal Information — دروس خصوصية Online
+description: Privacy, terms, and data deletion information for دروس خصوصية Online.
 permalink: /
 ---
 
-# Legal Information
+# Legal Information — دروس خصوصية Online
 
-Sanji Chatbot helps the customers of **دروس خصوصية إبتدائي Online** receive answers to education-service and customer-support questions through Facebook Messenger.
+**دروس خصوصية Online** operates an educational Facebook Page. We use our messaging service to answer questions that users voluntarily send to the Page through Facebook Messenger.
 
 These documents explain how the service operates, how information is processed, and how users can request deletion.
 

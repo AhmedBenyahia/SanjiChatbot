@@ -1,19 +1,19 @@
 ---
 layout: default
-title: Terms of Service
-description: Terms of Service for Sanji Chatbot and its Facebook Messenger service.
+title: Terms of Service — دروس خصوصية Online
+description: Terms for contacting the دروس خصوصية Online educational Facebook Page through Messenger.
 permalink: /terms/
 ---
 
-# Terms of Service
+# Terms of Service — دروس خصوصية Online
 
 <p class="meta"><strong>Effective date:</strong> August 14, 2026 &nbsp; <strong>Last updated:</strong> August 14, 2026</p>
 
-These Terms of Service ("Terms") govern use of Sanji Chatbot (the "Service"), operated in Tunisia by **دروس خصوصية إبتدائي Online** ("we," "us," or "our"). By sending messages to the Service through a connected Facebook Page, you agree to these Terms. If you do not agree, do not use the Service.
+These Terms of Service ("Terms") apply when a user voluntarily contacts the **دروس خصوصية Online** educational Facebook Page through Facebook Messenger. The service is operated from Tunisia. By messaging the Page, the user agrees to these Terms.
 
 ## 1. Service Description
 
-The Service provides automated customer-support and general information about education services through Facebook Messenger. The current workflow uses artificial intelligence to prepare replies to accepted text messages. The planned conversation-context feature will retrieve the available Messenger conversation history from Meta and send it to OpenAI whenever a new accepted message is processed so the reply can take earlier messages into account. Features may be changed, suspended, or discontinued.
+Our messaging service provides customer support and general information about educational services. When a new message is received, the service retrieves the available Messenger conversation with that user and provides the conversation content to automated systems and OpenAI as context to generate or assist with a response. The service is not a substitute for confirmation from an authorized representative where enrollment, scheduling, pricing, or availability is concerned.
 
 ## 2. Eligibility and Minors
 
@@ -41,7 +41,7 @@ Do not rely on the Service in an emergency. Contact the appropriate emergency se
 
 ## 5. Privacy
 
-Our [Privacy Policy]({{ '/privacy-policy/' | relative_url }}) explains how information is processed. By using the Service, you acknowledge that messages are transmitted through Meta and that the available conversation history may be retrieved from Meta and sent to OpenAI for context when that feature is enabled.
+Our [Privacy Policy]({{ '/privacy-policy/' | relative_url }}) explains how information is processed. Messages are transmitted through Meta, and the available Messenger conversation is processed by automation providers to prepare a response.
 
 ## 6. Third-Party Services
 
@@ -69,12 +69,12 @@ You may stop using the Service at any time. We may suspend or stop the Service o
 
 We may update these Terms when the Service or legal requirements change. The revised Terms will be posted at this URL with a new effective or updated date. Continued use after an update means acceptance to the extent permitted by law.
 
-## 12. Governing Law
+## 12. Questions and Disputes
 
-These Terms are governed by the laws of Tunisia, without limiting any mandatory consumer protections that apply in the user's place of residence. Disputes should first be raised through the contact email below so the parties can attempt an informal resolution.
+Questions or disputes should first be raised through the contact email below so we can try to resolve them. These Terms do not limit rights that cannot be limited under applicable law.
 
 ## 13. Contact
 
-**Operator:** دروس خصوصية إبتدائي Online<br>
+**Public service name:** دروس خصوصية Online<br>
 **Location:** Tunisia<br>
 **Email:** [coursenligne789@gmail.com](mailto:coursenligne789@gmail.com)
