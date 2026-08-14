@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="{{ page.description | default: site.description }}">
+    <title>{{ page.title }} | Sanji Chatbot</title>
+    <link rel="stylesheet" href="{{ '/assets/style.css' | relative_url }}">
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="{{ '/' | relative_url }}">Sanji Chatbot</a>
+      <nav aria-label="Legal documents">
+        <a href="{{ '/privacy-policy/' | relative_url }}">Privacy</a>
+        <a href="{{ '/terms/' | relative_url }}">Terms</a>
+        <a href="{{ '/data-deletion/' | relative_url }}">Data Deletion</a>
+      </nav>
+    </header>
+    <main>
+      <article>
+        {{ content }}
+      </article>
+    </main>
+    <footer>
+      <p>Operated by <span lang="ar" dir="rtl">دروس خصوصية إبتدائي Online</span>, Tunisia.</p>
+      <p><a href="mailto:coursenligne789@gmail.com">coursenligne789@gmail.com</a></p>
+    </footer>
+  </body>
+</html>

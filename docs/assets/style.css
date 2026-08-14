@@ -1,0 +1,147 @@
+:root {
+  color-scheme: light;
+  --ink: #17231f;
+  --muted: #52645d;
+  --paper: #fbfaf5;
+  --panel: #ffffff;
+  --accent: #a33d22;
+  --line: #d8ddd7;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  color: var(--ink);
+  background: var(--paper);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 18px;
+  line-height: 1.65;
+}
+
+.site-header,
+main,
+footer {
+  width: min(100% - 2rem, 880px);
+  margin-inline: auto;
+}
+
+.site-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding-block: 1.4rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.brand,
+nav a {
+  font-family: Arial, Helvetica, sans-serif;
+  font-weight: 700;
+}
+
+.brand {
+  color: var(--ink);
+  font-size: 1.2rem;
+  text-decoration: none;
+}
+
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  font-size: 0.82rem;
+}
+
+a {
+  color: var(--accent);
+  text-underline-offset: 0.18em;
+}
+
+article {
+  margin-block: 3rem;
+  padding: clamp(1.4rem, 4vw, 3.5rem);
+  background: var(--panel);
+  border: 1px solid var(--line);
+  box-shadow: 0 12px 30px rgb(23 35 31 / 6%);
+}
+
+h1,
+h2,
+h3 {
+  line-height: 1.2;
+}
+
+h1 {
+  margin-top: 0;
+  font-size: clamp(2.1rem, 6vw, 3.5rem);
+  letter-spacing: -0.035em;
+}
+
+h2 {
+  margin-top: 2.3rem;
+  padding-top: 0.8rem;
+  border-top: 1px solid var(--line);
+  font-size: 1.45rem;
+}
+
+.meta,
+footer {
+  color: var(--muted);
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 0.86rem;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+  margin-top: 2rem;
+}
+
+.card {
+  display: block;
+  padding: 1.2rem;
+  color: var(--ink);
+  background: var(--paper);
+  border: 1px solid var(--line);
+  text-decoration: none;
+}
+
+.card strong {
+  display: block;
+  margin-bottom: 0.35rem;
+  color: var(--accent);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-block: 1.5rem 3rem;
+  border-top: 1px solid var(--line);
+}
+
+footer p {
+  margin: 0;
+}
+
+@media (max-width: 680px) {
+  .site-header,
+  footer {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .cards {
+    grid-template-columns: 1fr;
+  }
+
+  article {
+    margin-block: 1rem 2rem;
+  }
+}

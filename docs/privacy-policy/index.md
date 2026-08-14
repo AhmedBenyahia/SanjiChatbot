@@ -1,0 +1,111 @@
+---
+layout: default
+title: Privacy Policy
+description: Privacy Policy for Sanji Chatbot and its Facebook Messenger service.
+permalink: /privacy-policy/
+---
+
+# Privacy Policy
+
+<p class="meta"><strong>Effective date:</strong> August 14, 2026 &nbsp; <strong>Last updated:</strong> August 14, 2026</p>
+
+This Privacy Policy explains how **دروس خصوصية إبتدائي Online** ("we," "us," or "our"), based in Tunisia, processes information through Sanji Chatbot (the "Service"). The Service responds to customer-support and education-service inquiries submitted through Facebook Messenger. We are the operator responsible for the Service.
+
+## 1. Scope
+
+This policy applies to information processed by Sanji Chatbot when a person sends a message to a connected Facebook Page. Facebook and other service providers also process information under their own policies. This policy does not replace Facebook's privacy policy or control Facebook's independent processing of Messenger data.
+
+## 2. Information We Process
+
+Depending on the message and the data supplied by Meta, the Service may process:
+
+- The content of Messenger messages and information voluntarily included in them.
+- A Page-Scoped User ID (PSID), which identifies a Messenger user in relation to a particular Facebook Page.
+- Facebook Page ID, sender and recipient identifiers, message ID, timestamp, and related conversation metadata.
+- Technical workflow information needed to receive, route, troubleshoot, secure, and reply to a message.
+- A limited portion of recent conversation content when needed to understand context and provide a coherent response.
+
+We receive this information from the user through Facebook Messenger and from Meta's Messenger Platform. We do not ask for Facebook passwords, payment-card information, government identification numbers, health information, or other sensitive information through the chatbot. Users should not send sensitive or confidential information in Messenger messages.
+
+## 3. How We Use Information
+
+We process information only as reasonably necessary to:
+
+- Receive and respond to customer-support and education-service questions.
+- Maintain short-term conversational context so a reply is relevant.
+- Generate a response using an AI service when AI responses are enabled.
+- Operate, secure, test, troubleshoot, and prevent misuse of the workflow.
+- Comply with applicable law and valid legal requests.
+
+We do not sell personal information. We do not use chatbot information for third-party advertising, automated credit or employment decisions, or unrelated profiling.
+
+Depending on the circumstances and applicable law, processing is based on the user's request for a response, our legitimate interest in operating and securing customer support, consent where legally required, and compliance with legal obligations.
+
+## 4. No Separate Customer Database
+
+Sanji Chatbot is designed without a separate long-term customer database. Our workflow does not intentionally create user profiles or permanently archive Messenger conversations. Message content and identifiers are processed in transit to produce a reply, and recent conversation content may be supplied temporarily as context during that interaction.
+
+This does not mean that no service provider ever retains any copy. Facebook maintains Messenger data under the user's Facebook account and Meta's systems. Workflow, infrastructure, security, and AI providers may temporarily process or retain data under their configurations, contracts, and policies, as described below.
+
+## 5. Service Providers and Disclosures
+
+We may disclose the minimum information needed to providers that operate the Service:
+
+- **Meta Platforms, Inc. / Facebook Messenger:** delivers incoming messages and outgoing replies and maintains the Messenger conversation. See [Meta's Privacy Policy](https://www.facebook.com/privacy/policy/).
+- **n8n:** runs the cloud automation workflow that receives, routes, and sends messages. n8n may process technical and execution data according to our configuration and its terms. See [n8n's Privacy Policy](https://n8n.io/legal/privacy/).
+- **OpenAI:** when AI-generated replies are enabled, relevant message content and limited conversation context may be sent through the OpenAI API to generate a response. See [OpenAI API data controls](https://platform.openai.com/docs/guides/your-data), the [OpenAI Services Agreement](https://openai.com/policies/services-agreement/), and [OpenAI's Privacy Policy](https://openai.com/policies/privacy-policy/).
+- **GitHub:** hosts these public legal pages and project documentation. GitHub is not used to process or store Messenger conversations. See the [GitHub Privacy Statement](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement).
+
+We may also disclose information if required by law, to respond to valid legal process, or to protect users, the Service, and the rights and safety of others. We do not authorize providers to use message data for their own advertising.
+
+## 6. OpenAI API Processing
+
+At the effective date of this policy, AI-generated replies may still be under implementation. When enabled, the Service will send only the message content and context reasonably needed to generate a reply through the OpenAI API.
+
+OpenAI states that data sent to its API is not used to train or improve OpenAI models unless the API customer explicitly opts in. We do not intend to opt in to training with customer messages. Under OpenAI's standard API controls, prompts, responses, and associated metadata may be retained in abuse-monitoring logs for up to 30 days, unless a longer period is required by law or needed to protect the service or third parties. Retention can differ by API endpoint and account configuration. Current details are available in [OpenAI's API data controls documentation](https://platform.openai.com/docs/guides/your-data).
+
+## 7. Retention
+
+We retain information under our control only for as long as necessary for the purposes in this policy. Because Sanji Chatbot does not maintain a separate customer database, we generally do not retain an independent long-term copy of message content or PSIDs after transient workflow processing completes.
+
+Copies may remain with Meta as part of the Messenger conversation, in temporary provider logs or execution data, or where retention is required for security or legal compliance. Those copies are governed by the relevant provider's controls and retention rules. We will review and delete any information under our control in response to a valid deletion request unless retention is legally required.
+
+## 8. International Processing
+
+Meta, n8n, OpenAI, GitHub, and their subprocessors may process information in countries outside Tunisia. Those countries may have different data-protection laws. We use these providers subject to their contractual, privacy, and security commitments and limit the information sent to what is needed to operate the Service.
+
+## 9. Security
+
+We use reasonable technical and organizational safeguards appropriate to the Service, including provider credential storage, restricted access, and data minimization. However, no online transmission or system is completely secure. Users should avoid sending sensitive or confidential information through Messenger.
+
+## 10. Children and Students
+
+The education service may concern school-age students, but the chatbot is intended to be used through a Facebook account in accordance with Meta's age requirements. A minor should use the Service only with the involvement and permission of a parent or legal guardian where required. Children below the minimum age permitted by Meta must not independently use the Service; a parent or guardian should contact us on their behalf.
+
+We do not knowingly request sensitive information from children. A parent or guardian who believes a child provided personal information may request its deletion using the process below.
+
+## 11. User Rights and Choices
+
+Subject to applicable law, a user may ask us to:
+
+- Confirm whether we hold personal information about them.
+- Provide access to or correct information under our control.
+- Delete information under our control.
+- Object to or restrict certain processing.
+- Withdraw consent where processing depends on consent.
+
+Instructions are available on our [User Data Deletion page]({{ '/data-deletion/' | relative_url }}). We may request limited information to verify the requester and locate the relevant interaction. We cannot directly delete copies controlled independently by Meta, OpenAI, or another provider, but we will address information under our control and explain relevant provider controls where applicable.
+
+Users may also delete messages or manage account data using Facebook's settings and may contact Meta regarding data controlled by Meta.
+
+## 12. Changes to This Policy
+
+We may update this policy when the Service, providers, or legal requirements change. We will post the revised policy at this URL and update the date above. Material changes will be communicated where required by law.
+
+## 13. Contact
+
+**Operator:** دروس خصوصية إبتدائي Online<br>
+**Location:** Tunisia<br>
+**Email:** [coursenligne789@gmail.com](mailto:coursenligne789@gmail.com)
+
+For privacy questions or rights requests, use the email above with a clear description of the request.

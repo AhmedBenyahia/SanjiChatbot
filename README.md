@@ -6,6 +6,12 @@ The initial milestone connects one Facebook Page to Messenger and n8n, receives 
 
 See [`SANJI_CHATBOT_CONTEXT.md`](SANJI_CHATBOT_CONTEXT.md) for the current architecture, setup status, constraints, and roadmap.
 
+## Legal Documents
+
+- [Privacy Policy](https://ahmedbenyahia.github.io/SanjiChatbot/privacy-policy/)
+- [Terms of Service](https://ahmedbenyahia.github.io/SanjiChatbot/terms/)
+- [User Data Deletion](https://ahmedbenyahia.github.io/SanjiChatbot/data-deletion/)
+
 ## Current Stack
 
 - Meta Messenger Platform and Graph API
