@@ -514,27 +514,17 @@ Budget/rate-limit controls should also be configured conservatively.
 
 The Meta app is being prepared for App Review before expanding the workflow.
 
-Current Messenger App Review blockers shown by Meta:
-
-- App icon (1024 x 1024)
-- Privacy Policy URL
-- Category
-
-An app icon based on the education platform's logo has already been created.
-
-The privacy policy has NOT yet been hosted.
+An app icon based on the education platform's logo has been created. The Privacy Policy, Terms of Service, and User Data Deletion pages are publicly hosted on GitHub Pages. Recheck the Meta dashboard for any remaining category or submission requirements before applying.
 
 ---
 
-# 21. Privacy-policy task
+# 21. Privacy-policy status
 
-The immediate task for the coding agent is expected to be:
+The project has its own public Privacy Policy at:
 
-1. create a privacy policy for this project
-2. host it publicly on GitHub for now, most likely using GitHub Pages
-3. provide a stable public URL that can be entered into Meta App Settings
-4. optionally create a separate data-deletion instructions page
-5. avoid pretending that Meta's or OpenAI's privacy policy is the app's own policy
+`https://ahmedbenyahia.github.io/SanjiChatbot/privacy-policy/`
+
+This URL is intended for Meta App Settings. Do not replace it with Meta's or OpenAI's privacy policy.
 
 The privacy policy should accurately describe the current/future system.
 
@@ -584,10 +574,10 @@ Meta App Settings also includes a user-data deletion section.
 
 Do NOT point this to `facebook.com`.
 
-A dedicated page such as:
+A dedicated page is hosted at:
 
 ```text
-/data-deletion
+https://ahmedbenyahia.github.io/SanjiChatbot/data-deletion/
 ```
 
 should explain how a user can request deletion of data associated with Messenger interactions.
@@ -596,26 +586,28 @@ This can be hosted in the same GitHub Pages site as the privacy policy.
 
 ---
 
-# 23. Repository goals
+# 23. Repository structure
 
-The GitHub repository should become the source-controlled home of the project.
-
-Recommended initial contents:
+The GitHub repository is the source-controlled home of the project. Its relevant tracked contents are:
 
 ```text
-sanji-chatbot/
+SanjiChatBot/
 ├── README.md
-├── CONTEXT.md
+├── SANJI_CHATBOT_CONTEXT.md
 ├── docs/
-│   ├── privacy-policy.md
-│   ├── data-deletion.md
-│   └── messenger-setup.md
+│   ├── _includes/home-content.html
+│   ├── _layouts/
+│   ├── assets/
+│   ├── data-deletion/index.md
+│   ├── fr/index.md
+│   ├── privacy-policy/index.md
+│   ├── terms/index.md
+│   └── index.md
 ├── workflows/
-│   └── sanji-chatbot-v1.2.1.json
+│   ├── README.md
+│   └── sanji-chatbot.json
 └── .gitignore
 ```
-
-The exact structure may be changed if there is a good reason.
 
 Important:
 
@@ -697,7 +689,9 @@ When continuing this project:
 
 # 28. Immediate next tasks for the coding agent
 
-The next agent session will likely be asked to:
+The public website and legal pages are complete and deployed. No website change is currently pending except connecting a custom domain after the owner supplies one.
+
+Likely next chatbot tasks are:
 
 1. add Meta `X-Hub-Signature-256` validation
 2. implement on-demand retrieval of the full available Messenger conversation history for each accepted message
@@ -725,3 +719,58 @@ After Meta App Review preparation and the privacy policy are handled, expected d
 8. potentially add conversation storage / lead management
 
 This roadmap is directional, not a fixed architecture.
+
+---
+
+# 30. Public company website and deployment
+
+The repository also hosts the public company website for the Tunisian education service `دروس خصوصية Online`. `Sanji ChatBot` is an internal project codename and should not be presented as the education business's public brand. The GitHub Pages URL still contains the repository name until a custom domain is connected.
+
+Business positioning:
+
+- fully online, live tutoring
+- primary through secondary and baccalaureate levels
+- small groups with specialist teachers
+- parent follow-up
+- supplements Tunisia's public education system and is not a school
+
+Public contact details:
+
+- phone and WhatsApp: `+216 58 794 960`
+- email: `coursenligne789@gmail.com`
+- primary Facebook Page: `https://www.facebook.com/dorousonline.primaire.tn`
+- middle-school Facebook Page: `https://www.facebook.com/coursonline.tn/`
+- secondary Facebook Page: `https://www.facebook.com/dorousonline.secondaire.tn/`
+- YouTube: `https://www.youtube.com/@OnlineCoursesForYou`
+
+Live routes:
+
+- Arabic, RTL: `https://ahmedbenyahia.github.io/SanjiChatbot/`
+- French, LTR: `https://ahmedbenyahia.github.io/SanjiChatbot/fr/`
+- Privacy Policy: `https://ahmedbenyahia.github.io/SanjiChatbot/privacy-policy/`
+- User Data Deletion: `https://ahmedbenyahia.github.io/SanjiChatbot/data-deletion/`
+- Terms of Service: `https://ahmedbenyahia.github.io/SanjiChatbot/terms/`
+
+Implementation notes:
+
+- GitHub Pages publishes from `main/docs`.
+- `_includes/home-content.html` contains the shared bilingual homepage content.
+- `_layouts/home.html` provides the company-site structure and metadata.
+- `assets/style.css` contains the responsive Arabic and French presentation.
+- `assets/site.js` handles language navigation and the mobile menu.
+- YouTube branding images are hosted locally under `docs/assets/`.
+- Legal routes must remain stable for Meta App Review.
+- Do not rename the repository solely to improve the public URL; use the future custom domain instead.
+
+Deployment status as of 2026-08-16:
+
+- website commit: `2bd6aae` (`Build bilingual education website`)
+- pushed to `origin/main`
+- GitHub Pages build completed successfully with HTTPS enforced
+- Jekyll build, responsive layouts, links, assets, JavaScript, and accessibility were validated
+- accessibility audit reported zero violations after fixes
+- repository files contain no em dash characters
+
+The preferred local checkout path is:
+
+`/home/sayto/Projects/SanjiChatBot`
