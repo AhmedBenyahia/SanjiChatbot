@@ -19,7 +19,7 @@ The public bilingual education-business website and legal pages are hosted at [a
 ## Current Stack
 
 - Meta Messenger Platform and Graph API
-- n8n Cloud
+- Self-hosted n8n Community Edition at `n8n.noworkjustgame.online`
 - OpenAI API
 
 ## Workflow
@@ -29,6 +29,14 @@ The sanitized current export and import requirements are in [`workflows/`](workf
 ## Security
 
 Do not commit access tokens, API keys, app secrets, webhook verification secrets, or exported credentials.
+
+## Operations and disaster recovery
+
+- Shared VPS inventory: <https://github.com/AhmedBenyahia/vps-infrastructure>
+- n8n deployment: <https://github.com/AhmedBenyahia/n8n-server>
+- Shared PostgreSQL backup runbook: <https://github.com/AhmedBenyahia/vps-infrastructure/blob/main/postgres-backup/README.md>
+
+The PostgreSQL backup covers both the `n8n` and `courses_platform` databases. Timestamped backups are retained for 90 days and the latest successful backup is retained indefinitely.
 
 ## Status
 

@@ -44,7 +44,7 @@ Once this is stable, AI-generated replies will be added, then more Pages/platfor
 The current stack is:
 
 - **Meta Messenger Platform / Graph API**
-- **n8n Cloud**
+- **Self-hosted n8n Community Edition** at `https://n8n.noworkjustgame.online`
 - **OpenAI API** will be added next
 - Postman is currently used for testing webhook payloads
 - GitHub will be used to store:
@@ -662,7 +662,7 @@ However, real live delivery of the `messages` webhook directly from an actual in
 
 The workflow does not yet validate Meta's `X-Hub-Signature-256` on POST requests. Add signature validation before treating the endpoint as production-hardened. Without it, a forged POST can reach OpenAI and trigger an attempted Messenger reply.
 
-n8n Cloud may save complete execution data according to workspace settings and plan. Disable successful production execution saving when it is not needed, set pruning for failed executions and logs, and keep the privacy policy aligned with the deployed settings.
+The self-hosted n8n instance does not save successful production executions. Failed and manual executions are pruned after seven days or 5,000 records. Keep the privacy policy aligned with the deployed settings.
 
 Meta's own `messages` Webhooks UI test was unreliable during setup.
 
@@ -774,3 +774,24 @@ Deployment status as of 2026-08-16:
 The preferred local checkout path is:
 
 `/home/sayto/Projects/SanjiChatBot`
+
+---
+
+# 31. Self-hosted operations and disaster recovery
+
+The authoritative VPS inventory and shared PostgreSQL backup implementation are maintained outside this application repository:
+
+- VPS infrastructure: `https://github.com/AhmedBenyahia/vps-infrastructure`
+- PostgreSQL backup runbook: `https://github.com/AhmedBenyahia/vps-infrastructure/blob/main/postgres-backup/README.md`
+- n8n deployment: `https://github.com/AhmedBenyahia/n8n-server`
+
+The PostgreSQL backup protects the `n8n` and `courses_platform` databases plus global roles. Daily timestamped backups are retained for 90 days. The current versions under `postgres/latest/` do not expire, so the last successful backup remains recoverable if scheduled backups stop.
+
+n8n recovery metadata is stored in AWS Systems Manager Parameter Store in `eu-north-1`:
+
+- `/sayto-vps/n8n/encryption-key`, `SecureString`
+- `/sayto-vps/n8n/db-password`, `SecureString`
+
+These names are configuration metadata, not secret values. Never retrieve or print parameter values in diagnostics, documentation, logs, or agent output. The original n8n encryption key is required to decrypt credentials restored from PostgreSQL.
+
+The VPS receives only a dedicated write-only S3 backup credential. AWS root, administrator, restore, and SSM-reading credentials must never be installed on the VPS. Restore downloads are performed from a trusted operator workstation.
