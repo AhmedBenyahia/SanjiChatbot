@@ -785,7 +785,7 @@ The authoritative VPS inventory and shared PostgreSQL backup implementation are 
 - PostgreSQL backup runbook: `https://github.com/AhmedBenyahia/vps-infrastructure/blob/main/postgres-backup/README.md`
 - n8n deployment: `https://github.com/AhmedBenyahia/n8n-server`
 
-The PostgreSQL backup protects the `n8n` and `courses_platform` databases plus global roles. Daily timestamped backups are retained for 90 days. The current versions under `postgres/latest/` do not expire, so the last successful backup remains recoverable if scheduled backups stop.
+The active PostgreSQL backup protects the `n8n` and `courses_platform` databases plus global roles. Its first S3 backup and disposable restore test passed on 2026-08-16. Daily timestamped backups are retained for 90 days. The current versions under `postgres/latest/` do not expire, so the last successful backup remains recoverable if scheduled backups stop.
 
 n8n recovery metadata is stored in AWS Systems Manager Parameter Store in `eu-north-1`:
 
