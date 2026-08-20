@@ -45,7 +45,7 @@ The current stack is:
 
 - **Meta Messenger Platform / Graph API**
 - **Self-hosted n8n Community Edition** at `https://n8n.noworkjustgame.online`
-- **OpenAI API** will be added next
+- **OpenAI API** for reply generation
 - Postman is currently used for testing webhook payloads
 - GitHub will be used to store:
   - project documentation
@@ -474,12 +474,11 @@ Send Messenger Reply
 
 The current OpenAI node uses `gpt-5-mini` and receives the current accepted message text. The current export does not yet retrieve earlier messages.
 
-The planned App Review version will fetch the available Messenger conversation history from Meta for every accepted text message and send that history to OpenAI as context. The history should be fetched on demand rather than stored in a separate conversation database. Exclude PSIDs, Page IDs, message IDs, and other technical identifiers from model input when they are not required for the reply.
+The deployed persistence version stores accepted inbound text messages and successful bot replies in short-lived PostgreSQL partitions. For every accepted message, it retrieves the latest 20 messages for the same Page ID and PSID and sends that text-only context to OpenAI. It does not retrieve Messenger history through Meta's API. Exclude PSIDs, Page IDs, message IDs, and other technical identifiers from model input when they are not required for the reply.
 
 Do NOT add yet:
 
-- long-term conversation memory
-- database
+- long-term conversation memory or a database beyond the approved short-lived PostgreSQL context store
 - RAG / vector database
 - lead management
 - complex human escalation
@@ -662,7 +661,7 @@ However, real live delivery of the `messages` webhook directly from an actual in
 
 The workflow does not yet validate Meta's `X-Hub-Signature-256` on POST requests. Add signature validation before treating the endpoint as production-hardened. Without it, a forged POST can reach OpenAI and trigger an attempted Messenger reply.
 
-The self-hosted n8n instance does not save successful production executions. Failed and manual executions are pruned after seven days or 5,000 records. Keep the privacy policy aligned with the deployed settings.
+The currently deployed workflow saves successful production executions. Do not change that setting unless the owner explicitly requests it. Failed and manual execution retention must be verified against the deployed n8n settings before making privacy claims.
 
 Meta's own `messages` Webhooks UI test was unreliable during setup.
 
@@ -694,12 +693,11 @@ The public website and legal pages are complete and deployed. No website change 
 Likely next chatbot tasks are:
 
 1. add Meta `X-Hub-Signature-256` validation
-2. implement on-demand retrieval of the full available Messenger conversation history for each accepted message
-3. verify n8n Cloud execution and log retention settings
-4. rotate the webhook verification value exposed in the private source export
-5. validate real incoming Messenger events
-6. test and document the user-data deletion procedure
-7. assign a release version to the AI-enabled workflow
+2. rotate the webhook verification value exposed in the private source export
+3. validate real incoming Messenger events and PostgreSQL persistence end to end
+4. test and document the user-data deletion procedure
+5. update the sanitized workflow export after validation
+6. assign a release version to the AI-enabled workflow
 
 Do not implement unrelated application features unless explicitly requested.
 
@@ -716,7 +714,7 @@ After Meta App Review preparation and the privacy policy are handled, expected d
 5. add Facebook comment handling
 6. add Instagram messages/comments
 7. add YouTube comment handling
-8. potentially add conversation storage / lead management
+8. potentially add lead management after the short-lived conversation-context storage is validated
 
 This roadmap is directional, not a fixed architecture.
 
@@ -795,3 +793,17 @@ n8n recovery metadata is stored in AWS Systems Manager Parameter Store in `eu-no
 These names are configuration metadata, not secret values. Never retrieve or print parameter values in diagnostics, documentation, logs, or agent output. The original n8n encryption key is required to decrypt credentials restored from PostgreSQL.
 
 The VPS receives only a dedicated write-only S3 backup credential. AWS root, administrator, restore, and SSM-reading credentials must never be installed on the VPS. Restore downloads are performed from a trusted operator workstation.
+
+---
+
+# 32. Short-lived PostgreSQL conversation context
+
+The approved persistence design stores accepted inbound text messages and successful bot replies in a dedicated `sanji` PostgreSQL database. It is not part of n8n's internal schema and is intentionally excluded from the shared long-lived backup policy. The VPS database, roles, 15 initial partitions, and pg_cron daily maintenance jobs were provisioned on 2026-08-20. The active n8n workflow now uses the saved PostgreSQL credential.
+
+`sanji.conversation_messages` is partitioned by UTC day. A `pg_cron` job creates upcoming partitions and a second daily job drops partitions older than the seven-day cutoff, yielding approximately seven to eight days of operational retention.
+
+The workflow stores all accepted messages within that window, but queries only the latest 20 messages for the same Page ID and PSID before generating an OpenAI reply. It checks the existing table for an inbound Meta message ID before processing, preventing normal webhook retries from causing duplicate replies. A separate deduplication table is intentionally not used in this first version.
+
+This phase adds no external observability service, audit store, or pg_cron result reporting. n8n execution-saving behavior remains unchanged by owner request. Meta Messenger remains the operational place to inspect customer conversations.
+
+The versioned, secret-free database scripts in `database/` are the source of truth for this deployment. Do not commit database logins, passwords, connection strings, or credentials.
